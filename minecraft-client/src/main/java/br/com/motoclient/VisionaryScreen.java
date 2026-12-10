@@ -40,7 +40,7 @@ public final class VisionaryScreen extends Screen {
         filtered.addAll(blocks);
     }
     @Override protected void init() {
-        rows = Math.max(1, Math.min(4, (height - 115) / STEP));
+        rows = Math.max(1, Math.min(4, (height - 148) / STEP));
         pageSize = COLS * rows;
         left = width / 2 - COLS * STEP / 2; top = 48;
         String previousQuery = search == null ? "" : search.getText();
@@ -56,8 +56,9 @@ public final class VisionaryScreen extends Screen {
         addDrawableChild(new ButtonWidget(left + 40, bottom, 36, 20, new LiteralText(">"), b -> { if ((page + 1) * pageSize < filtered.size()) page++; }));
         addDrawableChild(new ButtonWidget(left + 80, bottom, 55, 20, new LiteralText("Realizar"), b -> realize()));
         addDrawableChild(new ButtonWidget(left + 140, bottom, 52, 20, new LiteralText("Voltar"), b -> close()));
-        addDrawableChild(new ButtonWidget(left, bottom + 53, 92, 20, new LiteralText("Mobs"), b -> client.setScreen(new VisionMobScreen())));
-        addDrawableChild(new ButtonWidget(left + 100, bottom + 53, 92, 20, new LiteralText("Outro de mim"), b -> sendAction(VisionAction.CLONE)));
+        addDrawableChild(new ButtonWidget(left, bottom + 53, 57, 20, new LiteralText("Mobs"), b -> client.setScreen(new VisionMobScreen())));
+        addDrawableChild(new ButtonWidget(left + 61, bottom + 53, 70, 20, new LiteralText("Outro de mim"), b -> sendAction(VisionAction.CLONE)));
+        addDrawableChild(new ButtonWidget(left + 135, bottom + 53, 57, 20, new LiteralText("Ordens"), b -> client.setScreen(new CloneOrdersScreen(this))));
     }
     private void sendAction(VisionAction action) {
         if (MotoClient.connected(MotoMod.VISION_ACTION)) {
@@ -72,6 +73,12 @@ public final class VisionaryScreen extends Screen {
         }
     }
     private void realize() {
+        CloneOrder.Request order = CloneOrder.parse(search.getText());
+        if (order != null) {
+            status = CloneOrdersScreen.send(order.order(), order.target());
+            if (status.equals("Ordem enviada.")) client.setScreen(null);
+            return;
+        }
         VisionAction action = VisionAction.fromText(search.getText());
         if (action != null) { sendAction(action); return; }
         String q = ImaginationText.normalize(search.getText());

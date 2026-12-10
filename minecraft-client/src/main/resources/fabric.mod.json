@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "motoclient",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "name": "Moto Client",
   "description": "Visionário com cópias, mobs e itens; poderes e otimização.",
   "environment": "*",

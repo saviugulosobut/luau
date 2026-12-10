@@ -2,16 +2,16 @@
 
 <!-- coderabbit-ai-generated:v1 -->
 
-<!-- coderabbit-ai-generated-section:v1:8dc11a0e0335b88d75d9a70c237cae608efca5164a5fc66131503490f9951350 -->
+<!-- coderabbit-ai-generated-section:v1:4a98fa82d55a643ba18a84f1529993f417a569a0d83dd356556d4dd5007589e0 -->
 
-# Moto Client 1.5 — Minecraft Java 1.18.2
+# Moto Client 1.6 — Minecraft Java 1.18.2
 
 Mod Fabric para mundos locais e servidores próprios. O menu inclui 27 poderes inspirados em astronomia e animes.
 
 ## Instalação
 
 1. Configure Minecraft Java **1.18.2**, **Fabric Loader 0.14.25 ou mais recente** e Java 17 no launcher.
-2. Coloque `MotoClient-1.18.2-v1.5.0.jar` e `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
+2. Coloque `MotoClient-1.18.2-v1.6.0.jar` e `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
 3. Em servidores dedicados, instale a mesma versão do Moto Client e a Fabric API também no servidor. O dono do mundo local e operadores podem usar esses recursos.
 
 ## Controles
@@ -45,10 +45,25 @@ Abra **Visionário (itens)** no menu. Digite uma ideia e toque em **Realizar**, 
 
 - `quero um diamante`, `me de uma maçã` ou um nome/ID exato de item: entrega uma unidade. Use a lista para escolher entre resultados parecidos.
 - `quero uma vaca`, `invocar um zumbi` ou outro nome reconhecido: invoca o mob perto de você. O botão **Mobs** abre o catálogo de criaturas com ovo de invocação, além dos golems de ferro e neve. Alguns nomes comuns em português funcionam mesmo se o jogo estiver em inglês.
-- `quero outro de mim` ou o botão **Outro de mim**: cria uma cópia visual com nome, skin disponível e equipamentos mostrados no momento da criação. Ela tenta acompanhar o dono quando há caminho e ele está entre 3 e 16 blocos de distância, mas não é outro jogador e não copia o inventário. As roupas mostradas não geram itens ao morrer. A skin pode usar o visual padrão quando o dono não está conectado. Há limite de três cópias próximas.
+- `quero outro de mim` ou o botão **Outro de mim**: cria uma cópia visual com nome, skin disponível e equipamentos mostrados no momento da criação. Ela tenta acompanhar o dono quando há caminho e ele está entre 3 e 16 blocos de distância, mas não é outro jogador e não copia o inventário. As roupas mostradas não geram itens ao morrer. A skin pode usar o visual padrão quando o dono não está conectado. Não há limite fixo de cópias. Precisa haver espaço livre para criar cada clone; muitas entidades podem reduzir o desempenho.
 - `dia`, `noite`, `chuva`, `sol` e `curar` realizam as ações correspondentes. Essas ações alteram o mundo ou recuperam a sua vida.
 
 O Visionário reconhece frases e nomes limitados; não interpreta todo pensamento. Os pedidos usam mensagens do mod, sem comandos. Servidores sem a mesma versão do mod não aceitam os novos pedidos. A duplicação, os poderes, as cópias, os itens e os mobs ficam disponíveis ao dono do mundo local e aos operadores em servidores com o mod.
+
+## Ordens para clones
+
+No Visionário, toque em **Ordens** ou digite uma frase como `coletar diamante` e toque em **Realizar**. Cada nova missão vai para o clone disponível mais próximo, entre os seus clones a até 24 blocos. Você pode dar tarefas diferentes a vários clones.
+
+| Ordem | O que o clone faz |
+| --- | --- |
+| `coletar diamante` | Busca a pilha de diamantes mais próxima que já esteja no chão. Sem alvo, busca qualquer item. |
+| `minerar pedra` | Vai até uma pedra próxima e minera um bloco. Sem alvo, usa o bloco mirado. A busca alcança até 12 blocos. Segure a ferramenta adequada quando o bloco exigir uma; ela recebe o desgaste em sobrevivência. |
+| `caçar zumbi` | Persegue e ataca um zumbi próximo. Sem alvo, procura qualquer monstro hostil. |
+| `proteger` | Acompanha você e ataca monstros próximos por cerca de 30 segundos. |
+| `seguir` / `esperar` | Faz um clone disponível acompanhar você ou ficar parado. |
+| `voltar` / `dispensar` | Chama os clones próximos de volta ou remove os clones próximos. |
+
+Ao terminar uma missão, o clone volta ao ponto onde **você deu a ordem**, mesmo que você saia de lá. Ele deixa a carga nesse ponto e espera por outra tarefa. Se perder o alvo ou não encontrar um caminho, a missão termina após um prazo e o clone tenta retornar; se o caminho de volta também ficar bloqueado, ele deixa a carga onde parou. Missões e carga são salvas com os clones. Os clones operam em áreas carregadas e precisam estar na mesma dimensão que o dono.
 
 ## Compilação
 

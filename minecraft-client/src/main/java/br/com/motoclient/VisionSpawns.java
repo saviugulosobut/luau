@@ -20,11 +20,14 @@ final class VisionSpawns {
     private static boolean position(ServerPlayerEntity player, Entity entity) {
         ServerWorld world = player.getWorld();
         Direction facing = player.getHorizontalFacing();
-        for (Direction direction : new Direction[]{facing, facing.rotateYClockwise(), facing.rotateYCounterclockwise(), facing.getOpposite()}) {
-            for (int dy : new int[]{0, 1, -1}) {
-                BlockPos pos = player.getBlockPos().offset(direction, 2).up(dy);
-                entity.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYaw(), 0);
-                if (world.getWorldBorder().contains(pos) && world.canPlayerModifyAt(player, pos) && world.isSpaceEmpty(entity)) return true;
+        for (int radius : new int[]{2, 3, 4}) {
+            for (Direction direction : new Direction[]{facing, facing.rotateYClockwise(), facing.rotateYCounterclockwise(), facing.getOpposite()}) {
+                for (int dy : new int[]{0, 1, -1}) {
+                    BlockPos pos = player.getBlockPos().offset(direction, radius).up(dy);
+                    entity.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYaw(), 0);
+                    if (world.getWorldBorder().contains(pos) && world.canPlayerModifyAt(player, pos) && world.isSpaceEmpty(entity)
+                            && world.getOtherEntities(entity, entity.getBoundingBox(), Entity::isCollidable).isEmpty()) return true;
+                }
             }
         }
         return false;
@@ -33,9 +36,6 @@ final class VisionSpawns {
     static void clonePlayer(ServerPlayerEntity player) {
         ServerWorld world = player.getWorld();
         UUID id = player.getUuid();
-        int nearby = world.getEntitiesByClass(VisionClone.class, player.getBoundingBox().expand(32),
-                clone -> clone.owner().map(id::equals).orElse(false)).size();
-        if (nearby >= 3) { MotoMod.say(player, "Limite de 3 cópias próximas."); return; }
         VisionClone clone = MotoMod.CLONE_TYPE.create(world);
         if (clone == null || !position(player, clone)) { MotoMod.say(player, "Não há espaço livre para a cópia."); return; }
         clone.setOwner(id);

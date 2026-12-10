@@ -35,8 +35,10 @@ public final class MotoMod implements ModInitializer {
         player.sendMessage(new LiteralText("§b[Moto] §f" + text), false);
     }
     @Override public void onInitialize() {
-        FabricDefaultAttributeRegistry.register(CLONE_TYPE, MobEntity.createMobAttributes());
+        FabricDefaultAttributeRegistry.register(CLONE_TYPE, MobEntity.createMobAttributes()
+                .add(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE, 4.0));
         AstroPowers.register();
+        CloneOrders.register();
         ServerPlayNetworking.registerGlobalReceiver(SUMMON_MOB, (server, player, handler, buffer, response) -> {
             Identifier id = buffer.readIdentifier();
             server.execute(() -> {
