@@ -8,7 +8,11 @@ import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.item.SwordItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.particle.ItemStackParticleEffect;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -31,6 +35,11 @@ final class AstroPowers {
                 if (power == null) return;
                 if (!MotoMod.allowed(player)) { MotoMod.say(player, "Apenas o dono ou um operador pode usar poderes."); return; }
                 if (!player.isAlive() || player.isSpectator()) { MotoMod.say(player, "Não é possível usar poderes agora."); return; }
+                if ((power == AstroPower.GETSUGA || power == AstroPower.SENBONZAKURA)
+                        && !(player.getMainHandStack().getItem() instanceof SwordItem)) {
+                    MotoMod.say(player, "Segure uma espada para usar " + power.name + ".");
+                    return;
+                }
                 if (power == AstroPower.MATTER && targetTransmutation(player) == null) {
                     MotoMod.say(player, "Mire em pedra, terra, areia ou cascalho até 6 blocos.");
                     return;
@@ -80,11 +89,12 @@ final class AstroPowers {
                 if (right.lengthSquared() < 0.01) right = new Vec3d(1, 0, 0);
                 Vec3d up = direction.crossProduct(right).normalize();
                 Vec3d origin = player.getEyePos();
+                ItemStackParticleEffect metal = new ItemStackParticleEffect(ParticleTypes.ITEM, new ItemStack(Items.IRON_NUGGET));
                 for (int i = 0; i < 10; i++) {
                     double angle = i * 1.15;
                     Vec3d point = origin.add(direction.multiply(0.8 + i * 0.4))
                             .add(right.multiply(Math.cos(angle) * 0.3)).add(up.multiply(Math.sin(angle) * 0.3));
-                    player.getWorld().spawnParticles(ParticleTypes.CRIT, point.x, point.y, point.z, 1, 0, 0, 0, 0);
+                    player.getWorld().spawnParticles(metal, point.x, point.y, point.z, 1, 0, 0, 0, 0);
                 }
                 player.getWorld().getEntitiesByClass(HostileEntity.class, player.getBoundingBox().expand(12), mob -> {
                     Vec3d toMob = mob.getPos().add(0, mob.getHeight() * 0.5, 0).subtract(player.getEyePos());
@@ -161,6 +171,8 @@ final class AstroPowers {
                 player.getWorld().spawnParticles(ParticleTypes.FLAME, target.x, target.y + 1, target.z,
                         12, 1.0, 1.0, 1.0, 0.02);
             }
+            case STAR_PLATINUM, GETSUGA, SENBONZAKURA, RASENGAN, CHIDORI, KAMEHAMEHA,
+                    KAIOKEN, DOMAIN, BLACK_FLASH, PISTOL, GEAR_SECOND, ONE_FOR_ALL -> AnimePowers.activate(player, power);
             case SUN -> {
                 int affected = 0;
                 for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class,

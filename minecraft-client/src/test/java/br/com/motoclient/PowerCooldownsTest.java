@@ -35,7 +35,9 @@ class PowerCooldownsTest {
         assertEquals(AstroPower.NEBULA, AstroPower.fromId(8));
         assertEquals(AstroPower.BLACK_HOLE, AstroPower.fromId(9));
         assertEquals(AstroPower.METEORS, AstroPower.fromId(14));
-        assertNull(AstroPower.fromId(15));
+        assertEquals(AstroPower.STAR_PLATINUM, AstroPower.fromId(15));
+        assertEquals(AstroPower.ONE_FOR_ALL, AstroPower.fromId(26));
+        assertNull(AstroPower.fromId(27));
         assertNull(AstroPower.fromId(Integer.MAX_VALUE));
     }
 }

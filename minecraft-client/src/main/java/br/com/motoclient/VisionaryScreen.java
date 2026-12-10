@@ -16,7 +16,6 @@ import net.minecraft.util.registry.Registry;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 
 public final class VisionaryScreen extends Screen {
     private static final int COLS = 8, STEP = 24;
@@ -25,15 +24,15 @@ public final class VisionaryScreen extends Screen {
     private final List<Entry> filtered = new ArrayList<>();
     private TextFieldWidget search;
     private int page, left, top, rows, pageSize;
-    private String status = "Ideias: dia, noite, chuva, sol, curar";
+    private String status = "Imagine: dia, noite, chuva, sol, curar";
     public VisionaryScreen() {
         super(new LiteralText("Visionário - itens"));
         for (Item b : Registry.ITEM) {
             Identifier id = Registry.ITEM.getId(b);
             if (id != null && "minecraft".equals(id.getNamespace()) && b != Items.AIR) {
                 ItemStack stack = new ItemStack(b);
-                blocks.add(new Entry(b, stack, id.toString().toLowerCase(Locale.ROOT),
-                        stack.getName().getString().toLowerCase(Locale.ROOT)));
+                blocks.add(new Entry(b, stack, ImaginationText.normalize(id.toString()),
+                        ImaginationText.normalize(stack.getName().getString())));
             }
         }
         blocks.sort(Comparator.comparing(Entry::id));
@@ -68,7 +67,7 @@ public final class VisionaryScreen extends Screen {
         }
     }
     private void filter(String query) {
-        String q = query.toLowerCase(Locale.ROOT).trim(); filtered.clear();
+        String q = ImaginationText.normalize(query); filtered.clear();
         for (Entry entry : blocks) {
             if (entry.id().contains(q) || entry.name().contains(q)) filtered.add(entry);
         }

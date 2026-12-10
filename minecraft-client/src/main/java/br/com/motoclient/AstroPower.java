@@ -16,7 +16,19 @@ enum AstroPower {
     ECLIPSE(11, "Eclipse", "Invisibilidade e visão noturna por 20s", 35),
     SOLAR_CLOAK(12, "Manto solar", "Absorção e proteção contra fogo por 20s", 40),
     NEPTUNE(13, "Maré de Netuno", "Respiração e velocidade na água por 30s", 40),
-    METEORS(14, "Chuva de meteoros", "Atinge monstros na área da mira", 25);
+    METEORS(14, "Chuva de meteoros", "Atinge monstros na área da mira", 25),
+    STAR_PLATINUM(15, "Star Platinum", "Rajada curta de socos", 10),
+    GETSUGA(16, "Getsuga Tensho", "Onda de energia; exige espada", 12),
+    SENBONZAKURA(17, "Senbonzakura", "Lâminas em volta; exige espada", 18),
+    RASENGAN(18, "Rasengan", "Impacto de chakra a curta distância", 10),
+    CHIDORI(19, "Chidori", "Investida elétrica à frente", 12),
+    KAMEHAMEHA(20, "Kamehameha", "Feixe de energia à frente", 18),
+    KAIOKEN(21, "Kaioken", "Força e velocidade com desgaste", 30),
+    DOMAIN(22, "Vazio Infinito", "Desacelera monstros próximos", 35),
+    BLACK_FLASH(23, "Black Flash", "Golpe concentrado de perto", 15),
+    PISTOL(24, "Gomu Gomu Pistol", "Soco de alcance aumentado", 10),
+    GEAR_SECOND(25, "Gear Second", "Velocidade por 15s", 30),
+    ONE_FOR_ALL(26, "One For All", "Força, salto e velocidade por 12s", 35);
 
     final int id;
     final String name, description;

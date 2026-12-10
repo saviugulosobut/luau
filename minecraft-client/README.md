@@ -2,53 +2,58 @@
 
 <!-- coderabbit-ai-generated:v1 -->
 
-<!-- coderabbit-ai-generated-section:v1:ff6914f53869b77be1d6d2236bbb0470357bee2316adc0e32d27859d655e694c -->
+<!-- coderabbit-ai-generated-section:v1:4e08e6f399d9588e5e4edd2bb4403115f320a2ec7e4158d08e16153094e00faf -->
 
-# Moto Client 1.3 para Minecraft Java 1.18.2
+# Moto Client 1.4 — Minecraft Java 1.18.2
 
-Mod Fabric para mundos locais e servidores próprios.
+Mod Fabric para mundos locais e servidores próprios. O menu inclui 27 poderes inspirados em astronomia e animes.
 
 ## Instalação
 
 1. Configure Minecraft Java **1.18.2**, **Fabric Loader 0.14.25 ou mais recente** e Java 17 no launcher.
-2. Coloque `MotoClient-1.18.2-v1.3.0.jar` e a Fabric API `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
-3. Em servidores dedicados, instale a mesma versão do Moto Client e a Fabric API também no servidor. Os pedidos são aceitos para o dono do mundo local ou operadores.
+2. Coloque `MotoClient-1.18.2-v1.4.0.jar` e `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
+3. Em servidores dedicados, instale a mesma versão do Moto Client e a Fabric API também no servidor. O dono do mundo local e operadores podem usar esses recursos.
 
-## Controles e recursos
+## Controles
 
 - **B** abre o menu; **Z** duplica a pilha na mão. O excedente vai para o inventário ou é deixado no chão.
-- **V** abre os poderes; use as setas para navegar entre páginas. Toque no poder para ativá-lo; **N** repete o último poder escolhido na sessão. O servidor aplica uma recarga para cada poder.
-- Os perfis de FPS alteram e salvam as configurações gráficas. Indicadores de FPS, coordenadas e durabilidade podem ser ligados ou desligados.
-- O catálogo de blocos lista os que possuem item. Regras do jogo ainda limitam o uso de blocos especiais.
+- **V** abre os poderes; use as setas para mudar de página. Toque no poder para ativá-lo; **N** repete o último escolhido. O servidor aplica a recarga indicada no botão.
+- Os perfis de FPS salvam as configurações gráficas. Os indicadores de FPS, coordenadas e durabilidade podem ser desligados.
 
-## Novos poderes
+<!-- coderabbit-ai-generated:v1 -->
 
-- **Buraco negro**: atrai até 12 monstros num raio de 8 blocos; recarga de 20 segundos.
-- **Gravidade zero**: faz até 12 monstros flutuar por 3 segundos e aplica queda lenta; recarga de 25 segundos.
-- **Eclipse**: invisibilidade e visão noturna por 20 segundos; recarga de 35 segundos.
-- **Manto solar**: absorção e resistência a fogo por 20 segundos; recarga de 40 segundos.
-- **Maré de Netuno**: respiração e velocidade na água por 30 segundos; recarga de 40 segundos.
-- **Chuva de meteoros**: atinge até 12 monstros próximos do ponto mirado, até 12 blocos de distância; recarga de 25 segundos.
+<!-- coderabbit-ai-generated-section:v1:10cdbccad51df8f464f347386bab8ed6d2c38c9724518b326c66d08fdc77f0d7 -->
 
-Os ataques afetam monstros hostis, não jogadores, e não destroem blocos. O jogo ainda pode mostrar armadura quando o personagem está invisível.
+## Novas técnicas de anime
 
-## Outros poderes
+- **Star Platinum**: golpe concentrado de curto alcance.
+- **Getsuga Tensho**: onda em linha; exige uma espada na mão.
+- **Senbonzakura**: dano em área; exige uma espada na mão.
+- **Rasengan**: impacto de curto alcance. **Chidori**: impacto e impulso para a frente.
+- **Kamehameha**: feixe em linha. **Kaioken**: força e velocidade temporárias; pode custar meio coração, mas esse custo não é aplicado com um coração ou menos.
+- **Vazio Infinito**: lentidão e fraqueza em monstros próximos. **Black Flash**: golpe concentrado de curto alcance.
+- **Gomu Gomu Pistol**: golpe com maior alcance. **Gear Second**: velocidade temporária.
+- **One For All**: força, velocidade e salto temporários.
 
-- **Spin dourado**: cria uma espiral e atinge o monstro mais próximo na direção da câmera, a até 12 blocos.
-- **Transmutar matéria**: mire até 6 blocos em pedra para criar minério de ferro, terra para areia, areia para vidro ou cascalho para argila. O bloco escolhido é alterado no mundo.
-- **Estase temporal**: desacelera até 12 monstros a 8 blocos por 6 segundos.
-- **Força da nebulosa**: velocidade e regeneração por 12 segundos.
-- Também há salto lunar, visão estelar, escudo de Saturno, impulso de cometa e pulso solar.
+Essas são adaptações para Minecraft, não reproduções completas das obras. Por exemplo, o Spin é uma interação instantânea com partículas de metal, não uma bola física nem a rotação infinita; o Vazio Infinito aplica efeitos, sem interromper o tempo; e os feixes não destroem blocos. Os ataques atingem até os limites indicados no código, somente monstros hostis; não afetam jogadores. Os efeitos usam poucas partículas, mas o desempenho no Moto G14 não foi medido.
+
+
+
+<!-- /coderabbit-ai-generated:v1 -->## Poderes anteriores
+
+O menu mantém Spin dourado, transmutação, salto lunar, visão estelar, escudo de Saturno, impulso de cometa, pulso solar, estase temporal, força da nebulosa, buraco negro, gravidade zero, eclipse, manto solar, maré de Netuno e chuva de meteoros.
+
+A transmutação altera o bloco mirado a até seis blocos: pedra vira minério de ferro; terra, areia; areia, vidro; cascalho, argila.
 
 ## Visionário
 
-No menu **Visionário (itens)**, digite o nome ou ID de um item do Minecraft e toque no resultado para o servidor criar uma unidade. Para realizar uma ideia, digite exatamente `dia`, `noite`, `chuva`, `sol` ou `curar` e toque em **Realizar**. Dia, noite e clima alteram o mundo; curar recupera sua vida. A lista de ideias é limitada a essas opções e a itens do jogo.
+No menu **Visionário (itens)**, pesquise o nome ou ID de um item e toque no resultado para solicitar uma unidade. Prefixos curtos como `quero` e `imagino um` são reconhecidos. Para ideias, escreva `dia`, `noite`, `chuva`, `sol` ou `curar` — por exemplo, `quero chuva` — e toque em **Realizar**. Dia, noite e clima alteram o mundo; curar recupera sua vida.
 
-Os pedidos usam mensagens do mod, sem comandos. Servidores sem o mod não os aceitam.
+O Visionário é uma adaptação limitada a itens do Minecraft e a essas cinco ações; não interpreta qualquer pensamento ou frase. As funções usam mensagens do mod, sem comandos. Servidores sem o mod não aceitam os pedidos.
 
 ## Compilação
 
-No diretório `minecraft-client`, com JDK 17, execute `./gradlew build`. O arquivo é criado em `build/libs/`. O desempenho no Moto G14 não foi medido.
+No diretório `minecraft-client`, com JDK 17, execute `./gradlew build`. O arquivo é criado em `build/libs/`.
 
 
 <!-- /coderabbit-ai-generated:v1 -->
