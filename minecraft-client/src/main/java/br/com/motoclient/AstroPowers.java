@@ -115,6 +115,52 @@ final class AstroPowers {
                 effect(player, StatusEffects.SPEED, 12, 1);
                 effect(player, StatusEffects.REGENERATION, 12, 0);
             }
+            case BLACK_HOLE -> {
+                int affected = 0;
+                for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class,
+                        player.getBoundingBox().expand(8), entity -> entity.isAlive() && entity.squaredDistanceTo(player) <= 64)) {
+                    Vec3d pull = player.getPos().subtract(mob.getPos());
+                    if (pull.lengthSquared() > 1) {
+                        Vec3d impulse = pull.normalize().multiply(0.65);
+                        mob.addVelocity(impulse.x, Math.max(0.1, impulse.y), impulse.z);
+                        mob.velocityModified = true;
+                    }
+                    if (++affected >= 12) break;
+                }
+            }
+            case ZERO_GRAVITY -> {
+                int affected = 0;
+                for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class,
+                        player.getBoundingBox().expand(8), entity -> entity.isAlive() && entity.squaredDistanceTo(player) <= 64)) {
+                    mob.addStatusEffect(new StatusEffectInstance(StatusEffects.LEVITATION, 60, 0));
+                    mob.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 140, 0));
+                    if (++affected >= 12) break;
+                }
+            }
+            case ECLIPSE -> {
+                effect(player, StatusEffects.INVISIBILITY, 20, 0);
+                effect(player, StatusEffects.NIGHT_VISION, 20, 0);
+            }
+            case SOLAR_CLOAK -> {
+                effect(player, StatusEffects.ABSORPTION, 20, 1);
+                effect(player, StatusEffects.FIRE_RESISTANCE, 20, 0);
+            }
+            case NEPTUNE -> {
+                effect(player, StatusEffects.WATER_BREATHING, 30, 0);
+                effect(player, StatusEffects.DOLPHINS_GRACE, 30, 0);
+            }
+            case METEORS -> {
+                Vec3d target = player.raycast(12.0, 1.0F, false).getPos();
+                var area = new net.minecraft.util.math.Box(target, target).expand(4);
+                int affected = 0;
+                for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class, area,
+                        entity -> entity.isAlive() && entity.squaredDistanceTo(target) <= 16)) {
+                    mob.damage(DamageSource.player(player), 5.0F);
+                    if (++affected >= 12) break;
+                }
+                player.getWorld().spawnParticles(ParticleTypes.FLAME, target.x, target.y + 1, target.z,
+                        12, 1.0, 1.0, 1.0, 0.02);
+            }
             case SUN -> {
                 int affected = 0;
                 for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class,

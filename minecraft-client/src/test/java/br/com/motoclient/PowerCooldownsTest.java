@@ -15,6 +15,13 @@ class PowerCooldownsTest {
         assertEquals(0, cooldowns.tryUse(player, AstroPower.STARS, 1));
         assertEquals(0, cooldowns.tryUse(player, AstroPower.MOON, 500));
     }
+    @Test void newPowerCooldownIsIndependentAndExpires() {
+        PowerCooldowns cooldowns = new PowerCooldowns(); UUID player = UUID.randomUUID();
+        assertEquals(0, cooldowns.tryUse(player, AstroPower.METEORS, 10));
+        assertEquals(499, cooldowns.tryUse(player, AstroPower.METEORS, 11));
+        assertEquals(0, cooldowns.tryUse(player, AstroPower.ECLIPSE, 11));
+        assertEquals(0, cooldowns.tryUse(player, AstroPower.METEORS, 510));
+    }
     @Test void disconnectClearsPlayerCooldowns() {
         PowerCooldowns cooldowns = new PowerCooldowns(); UUID player = UUID.randomUUID();
         cooldowns.tryUse(player, AstroPower.SUN, 100);
@@ -24,7 +31,11 @@ class PowerCooldownsTest {
     @Test void rejectsUnknownProtocolIds() {
         for (AstroPower power : AstroPower.values()) assertEquals(power, AstroPower.fromId(power.id));
         assertNull(AstroPower.fromId(-1));
-        assertNull(AstroPower.fromId(9));
+        assertEquals(AstroPower.MOON, AstroPower.fromId(0));
+        assertEquals(AstroPower.NEBULA, AstroPower.fromId(8));
+        assertEquals(AstroPower.BLACK_HOLE, AstroPower.fromId(9));
+        assertEquals(AstroPower.METEORS, AstroPower.fromId(14));
+        assertNull(AstroPower.fromId(15));
         assertNull(AstroPower.fromId(Integer.MAX_VALUE));
     }
 }
