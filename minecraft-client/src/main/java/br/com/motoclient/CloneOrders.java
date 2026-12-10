@@ -62,11 +62,8 @@ final class CloneOrders {
         BlockPos block = null;
         UUID target = null;
         switch (order) {
-            case COLLECT -> {
-                ItemEntity item = world.getEntitiesByClass(ItemEntity.class, player.getBoundingBox().expand(RANGE),
-                        e -> e.isAlive() && e.squaredDistanceTo(player) <= RANGE * RANGE
-                                && (filter == null || Registry.ITEM.getId(e.getStack().getItem()).equals(filter)))
-                        .stream().min(Comparator.comparingDouble(clone::squaredDistanceTo)).orElse(null);
+            case COLLECT, SWEEP -> {
+                ItemEntity item = nearestItem(world, player.getPos(), clone, filter);
                 if (item == null) { MotoMod.say(player, "Nenhum item assim no chão por perto."); return; }
                 target = item.getUuid();
             }
@@ -81,9 +78,17 @@ final class CloneOrders {
             }
             default -> { }
         }
-        Identifier expectedBlock = block == null ? null : Registry.BLOCK.getId(world.getBlockState(block).getBlock());
+        Identifier expectedBlock = block == null ? (order == CloneOrder.SWEEP ? filter : null)
+                : Registry.BLOCK.getId(world.getBlockState(block).getBlock());
         clone.assign(order, player.getPos(), target, block, expectedBlock);
         MotoMod.say(player, "Ordem recebida: " + order.verb + ".");
+    }
+
+    static ItemEntity nearestItem(ServerWorld world, net.minecraft.util.math.Vec3d origin, VisionClone clone, Identifier filter) {
+        return world.getEntitiesByClass(ItemEntity.class, new net.minecraft.util.math.Box(origin, origin).expand(RANGE),
+                        item -> item.isAlive() && !item.getStack().isEmpty() && item.squaredDistanceTo(origin) <= RANGE * RANGE
+                                && (filter == null || Registry.ITEM.getId(item.getStack().getItem()).equals(filter)))
+                .stream().min(Comparator.comparingDouble(clone::squaredDistanceTo)).orElse(null);
     }
 
     static HostileEntity nearestHostile(ServerPlayerEntity player, int radius, Identifier filter) {

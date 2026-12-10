@@ -21,6 +21,10 @@ final class AnimePowers {
 
     /** Hits visible targets in a narrow line; a block ends the line. */
     private static void strike(ServerPlayerEntity player, double range, double width, float damage, int maxTargets, DefaultParticleType particle) {
+        strike(player, range, width, damage, maxTargets, particle, 0);
+    }
+
+    private static void strike(ServerPlayerEntity player, double range, double width, float damage, int maxTargets, DefaultParticleType particle, int fireSeconds) {
         Vec3d origin = player.getEyePos();
         Vec3d direction = player.getRotationVec(1.0F).normalize();
         double visibleRange = origin.distanceTo(player.raycast(range, 1.0F, false).getPos());
@@ -35,6 +39,7 @@ final class AnimePowers {
         }).stream().sorted(Comparator.comparingDouble(player::squaredDistanceTo)).limit(maxTargets)
           .forEach(mob -> {
               mob.damage(DamageSource.player(player), damage);
+              if (fireSeconds > 0) mob.setOnFireFor(fireSeconds);
               mob.takeKnockback(0.8, player.getX() - mob.getX(), player.getZ() - mob.getZ());
           });
     }
@@ -81,6 +86,33 @@ final class AnimePowers {
                 effect(player, StatusEffects.STRENGTH, 12, 1);
                 effect(player, StatusEffects.SPEED, 12, 1);
                 effect(player, StatusEffects.JUMP_BOOST, 12, 1);
+            }
+            case SHINRA -> {
+                int count = 0;
+                for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class,
+                        player.getBoundingBox().expand(7), e -> e.isAlive() && e.squaredDistanceTo(player) <= 49 && player.canSee(e))) {
+                    mob.takeKnockback(1.5, player.getX() - mob.getX(), player.getZ() - mob.getZ());
+                    if (++count >= 12) break;
+                }
+                player.getWorld().spawnParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1,
+                        player.getZ(), 12, 1.5, 0.5, 1.5, 0.02);
+            }
+            case HOLLOW_PURPLE -> strike(player, 18, 1.2, 14.0F, 8, ParticleTypes.DRAGON_BREATH);
+            case AMATERASU -> strike(player, 15, 0.8, 4.0F, 1, ParticleTypes.SMOKE, 8);
+            case FIRE_FIST -> strike(player, 12, 1.3, 7.0F, 6, ParticleTypes.FLAME, 4);
+            case ICE_AGE -> {
+                int count = 0;
+                for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class,
+                        player.getBoundingBox().expand(7), e -> e.isAlive() && e.squaredDistanceTo(player) <= 49)) {
+                    mob.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 120, 4));
+                    if (++count >= 12) break;
+                }
+                player.getWorld().spawnParticles(ParticleTypes.SNOWFLAKE, player.getX(), player.getY() + 1,
+                        player.getZ(), 12, 1.5, 0.5, 1.5, 0.02);
+            }
+            case SUSANOO -> {
+                effect(player, StatusEffects.RESISTANCE, 15, 2);
+                effect(player, StatusEffects.ABSORPTION, 15, 1);
             }
             default -> throw new IllegalArgumentException("Not an anime power: " + power);
         }

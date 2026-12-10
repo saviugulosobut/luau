@@ -8,7 +8,8 @@ class VisionActionTest {
         for (VisionAction action : VisionAction.values()) assertEquals(action, VisionAction.fromId(action.id));
         assertNull(VisionAction.fromId(-1));
         assertEquals(VisionAction.CLONE, VisionAction.fromId(5));
-        assertNull(VisionAction.fromId(6));
+        assertEquals(VisionAction.FEED, VisionAction.fromId(6));
+        assertNull(VisionAction.fromId(9));
     }
     @Test void cloneAndAliasesAreExplicitAndUnambiguous() {
         assertTrue(VisionAliases.cloneRequest("outro de mim"));
@@ -35,6 +36,9 @@ class VisionActionTest {
         assertEquals("minecraft:diamond", ImaginationText.normalize("minecraft:diamond"));
         assertEquals(VisionAction.CLONE, VisionAction.fromText("quero outro de mim"));
         assertEquals(VisionAction.CLONE, VisionAction.fromText("imagino uma cópia de mim"));
+        assertEquals(VisionAction.FEED, VisionAction.fromText("quero tirar fome"));
+        assertEquals(VisionAction.CLEANSE, VisionAction.fromText("remover efeitos negativos"));
+        assertEquals(VisionAction.REPAIR, VisionAction.fromText("consertar item"));
         assertEquals("minecraft:zombie", VisionAliases.mob(ImaginationText.normalize("quero um zumbi")));
         assertEquals("minecraft:diamond", VisionAliases.item(ImaginationText.normalize("quero um diamante")));
         assertNull(VisionAliases.mob("um dragao"));

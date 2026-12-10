@@ -10,6 +10,8 @@ class CloneOrderTest {
         assertEquals(new CloneOrder.Request(CloneOrder.MINE, "minecraft:stone"), CloneOrder.parse("minerar minecraft:stone"));
         assertEquals(new CloneOrder.Request(CloneOrder.GUARD, ""), CloneOrder.parse("proteger"));
         assertEquals(new CloneOrder.Request(CloneOrder.RETURN, ""), CloneOrder.parse("voltar"));
+        assertEquals(new CloneOrder.Request(CloneOrder.SWEEP, "diamante"), CloneOrder.parse("varrer diamante"));
+        assertEquals(CloneOrder.SWEEP, CloneOrder.fromId(8));
     }
 
     @Test void rejectsUnsupportedOrdersAndUnexpectedArguments() {

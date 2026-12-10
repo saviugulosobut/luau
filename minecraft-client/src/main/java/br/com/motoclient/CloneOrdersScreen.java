@@ -36,7 +36,8 @@ final class CloneOrdersScreen extends Screen {
         add(x + 102, 98, "Esperar", CloneOrder.WAIT);
         add(x, 122, "Chamar todos", CloneOrder.RETURN);
         add(x + 102, 122, "Dispensar todos", CloneOrder.DISMISS);
-        addDrawableChild(new ButtonWidget(width / 2 - 48, 146, 96, 20, new LiteralText("Voltar"), button -> close()));
+        add(x, 146, "Varrer itens", CloneOrder.SWEEP);
+        addDrawableChild(new ButtonWidget(x + 102, 146, 96, 20, new LiteralText("Voltar"), button -> close()));
     }
 
     private void add(int x, int y, String label, CloneOrder order) {
@@ -51,7 +52,7 @@ final class CloneOrdersScreen extends Screen {
         String name = ImaginationText.normalize(input);
         String alias = switch (order) {
             case HUNT -> VisionAliases.mob(name);
-            case COLLECT -> VisionAliases.item(name);
+            case COLLECT, SWEEP -> VisionAliases.item(name);
             case MINE -> switch (name) {
                 case "terra" -> "minecraft:dirt";
                 case "areia" -> "minecraft:sand";
@@ -66,7 +67,7 @@ final class CloneOrdersScreen extends Screen {
         Identifier id = name.isEmpty() ? null : Identifier.tryParse(alias == null ? name.replace(' ', '_') : alias);
         if (!name.isEmpty() && (id == null || id.toString().length() > 80 || !switch (order) {
             case MINE -> Registry.BLOCK.containsId(id);
-            case COLLECT -> Registry.ITEM.containsId(id);
+            case COLLECT, SWEEP -> Registry.ITEM.containsId(id);
             case HUNT -> Registry.ENTITY_TYPE.containsId(id);
             default -> false;
         })) return "Alvo desconhecido. Use o nome ou o ID.";

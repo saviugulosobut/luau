@@ -172,7 +172,8 @@ final class AstroPowers {
                         12, 1.0, 1.0, 1.0, 0.02);
             }
             case STAR_PLATINUM, GETSUGA, SENBONZAKURA, RASENGAN, CHIDORI, KAMEHAMEHA,
-                    KAIOKEN, DOMAIN, BLACK_FLASH, PISTOL, GEAR_SECOND, ONE_FOR_ALL -> AnimePowers.activate(player, power);
+                    KAIOKEN, DOMAIN, BLACK_FLASH, PISTOL, GEAR_SECOND, ONE_FOR_ALL, SHINRA, HOLLOW_PURPLE,
+                    AMATERASU, ICE_AGE, SUSANOO, FIRE_FIST -> AnimePowers.activate(player, power);
             case SUN -> {
                 int affected = 0;
                 for (HostileEntity mob : player.getWorld().getEntitiesByClass(HostileEntity.class,

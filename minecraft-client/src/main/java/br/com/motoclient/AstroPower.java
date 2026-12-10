@@ -28,7 +28,13 @@ enum AstroPower {
     BLACK_FLASH(23, "Black Flash", "Golpe concentrado de perto", 15),
     PISTOL(24, "Gomu Gomu Pistol", "Soco de alcance aumentado", 10),
     GEAR_SECOND(25, "Gear Second", "Velocidade por 15s", 30),
-    ONE_FOR_ALL(26, "One For All", "Força, salto e velocidade por 12s", 35);
+    ONE_FOR_ALL(26, "One For All", "Força, salto e velocidade por 12s", 35),
+    SHINRA(27, "Shinra Tensei", "Repele monstros próximos", 20),
+    HOLLOW_PURPLE(28, "Roxo Vazio", "Feixe concentrado contra monstros", 30),
+    AMATERASU(29, "Amaterasu", "Incendeia um monstro na mira", 25),
+    ICE_AGE(30, "Era do Gelo", "Retarda monstros próximos", 25),
+    SUSANOO(31, "Susanoo", "Proteção temporária", 40),
+    FIRE_FIST(32, "Punho de Fogo", "Onda de fogo contra monstros", 18);
 
     final int id;
     final String name, description;

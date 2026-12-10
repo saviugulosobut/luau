@@ -4,7 +4,7 @@ package br.com.motoclient;
 enum CloneOrder {
     COLLECT(0, "coletar", true), MINE(1, "minerar", true), HUNT(2, "cacar", true),
     GUARD(3, "proteger", false), FOLLOW(4, "seguir", false), RETURN(5, "voltar", false),
-    DISMISS(6, "dispensar", false), WAIT(7, "esperar", false);
+    DISMISS(6, "dispensar", false), WAIT(7, "esperar", false), SWEEP(8, "varrer", true);
 
     final int id;
     final String verb;

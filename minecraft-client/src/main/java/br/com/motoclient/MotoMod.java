@@ -78,6 +78,22 @@ public final class MotoMod implements ModInitializer {
                     case CLEAR -> player.getWorld().setWeather(6000, 0, false, false);
                     case HEAL -> player.setHealth(player.getMaxHealth());
                     case CLONE -> { VisionSpawns.clonePlayer(player); return; }
+                    case FEED -> { player.getHungerManager().setFoodLevel(20); player.getHungerManager().setSaturationLevel(5.0F); }
+                    case CLEANSE -> {
+                        for (var instance : java.util.List.copyOf(player.getStatusEffects())) {
+                            if (!instance.getEffectType().isBeneficial()) player.removeStatusEffect(instance.getEffectType());
+                        }
+                        player.extinguish();
+                    }
+                    case REPAIR -> {
+                        ItemStack stack = player.getMainHandStack();
+                        if (!stack.isDamageable() || !stack.isDamaged()) {
+                            say(player, "Segure um item danificado para consertá-lo."); return;
+                        }
+                        stack.setDamage(0);
+                        player.getInventory().markDirty();
+                        player.currentScreenHandler.sendContentUpdates();
+                    }
                 }
                 say(player, "Visionário realizou: " + action.word);
             });

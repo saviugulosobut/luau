@@ -19,6 +19,7 @@ import net.minecraft.util.registry.Registry;
 final class CloneMission {
     private static final int MAX_STEPS = 90;
     private static final int GUARD_STEPS = 30;
+    private static final int MAX_SWEEP_STACKS = 8;
     private static final double HOME_RADIUS_SQUARED = 4.0;
     private CloneOrder order;
     private Vec3d home;
@@ -26,6 +27,7 @@ final class CloneMission {
     private BlockPos block;
     private Identifier filter;
     private int steps;
+    private int collected;
     private String result = "";
 
     CloneMission(CloneOrder order, Vec3d home, UUID target, BlockPos block, Identifier filter) {
@@ -84,6 +86,19 @@ final class CloneMission {
                     clone.carry(item.getStack().copy());
                     item.discard();
                     returning("Item coletado.");
+                } else move(clone, item.getPos());
+            }
+            case SWEEP -> {
+                if (!(goal instanceof ItemEntity item) || !item.isAlive() || item.getStack().isEmpty()) {
+                    ItemEntity next = CloneOrders.nearestItem(world, home, clone, filter);
+                    if (next == null) returning("Coleta múltipla concluída: " + collected + " pilha(s).");
+                    else target = next.getUuid();
+                } else if (clone.squaredDistanceTo(item) <= 2.25 && clone.canSee(item)) {
+                    clone.carry(item.getStack().copy());
+                    item.discard();
+                    collected++;
+                    target = null;
+                    if (collected >= MAX_SWEEP_STACKS) returning("Coleta múltipla concluída: " + collected + " pilha(s).");
                 } else move(clone, item.getPos());
             }
             case MINE -> mine(clone, owner, world);
@@ -151,6 +166,7 @@ final class CloneMission {
         nbt.putDouble("Y", home.y);
         nbt.putDouble("Z", home.z);
         nbt.putInt("Steps", steps);
+        nbt.putInt("Collected", collected);
         nbt.putString("Result", result);
         if (target != null) nbt.putUuid("Target", target);
         if (block != null) nbt.putLong("Block", block.asLong());
@@ -166,6 +182,7 @@ final class CloneMission {
                 nbt.contains("Block") ? BlockPos.fromLong(nbt.getLong("Block")) : null,
                 nbt.contains("Filter") ? Identifier.tryParse(nbt.getString("Filter")) : null);
         mission.steps = nbt.getInt("Steps");
+        mission.collected = nbt.getInt("Collected");
         mission.result = nbt.getString("Result");
         return mission;
     }
