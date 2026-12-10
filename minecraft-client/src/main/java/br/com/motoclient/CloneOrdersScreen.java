@@ -50,6 +50,23 @@ final class CloneOrdersScreen extends Screen {
 
     static String send(CloneOrder order, String input) {
         String name = ImaginationText.normalize(input);
+        Identifier id = null;
+        if (!name.isEmpty()) {
+            for (String variant : VisionRequest.variants(name)) {
+                id = resolveTarget(order, variant);
+                if (id != null) break;
+            }
+            if (id == null) return "Alvo desconhecido. Use o nome ou o ID.";
+        }
+        if (!MotoClient.connected(CloneOrders.CHANNEL)) return "Atualize o mod do servidor.";
+        var packet = PacketByteBufs.create();
+        packet.writeByte(order.id);
+        packet.writeString(id == null ? "" : id.toString(), 80);
+        ClientPlayNetworking.send(CloneOrders.CHANNEL, packet);
+        return "Ordem enviada.";
+    }
+
+    private static Identifier resolveTarget(CloneOrder order, String name) {
         String alias = switch (order) {
             case HUNT -> VisionAliases.mob(name);
             case COLLECT, SWEEP -> VisionAliases.item(name);
@@ -65,18 +82,13 @@ final class CloneOrdersScreen extends Screen {
             default -> null;
         };
         Identifier id = name.isEmpty() ? null : Identifier.tryParse(alias == null ? name.replace(' ', '_') : alias);
-        if (!name.isEmpty() && (id == null || id.toString().length() > 80 || !switch (order) {
+        if (id == null || id.toString().length() > 80) return null;
+        return switch (order) {
             case MINE -> Registry.BLOCK.containsId(id);
             case COLLECT, SWEEP -> Registry.ITEM.containsId(id);
             case HUNT -> Registry.ENTITY_TYPE.containsId(id);
             default -> false;
-        })) return "Alvo desconhecido. Use o nome ou o ID.";
-        if (!MotoClient.connected(CloneOrders.CHANNEL)) return "Atualize o mod do servidor.";
-        var packet = PacketByteBufs.create();
-        packet.writeByte(order.id);
-        packet.writeString(id == null ? "" : id.toString(), 80);
-        ClientPlayNetworking.send(CloneOrders.CHANNEL, packet);
-        return "Ordem enviada.";
+        } ? id : null;
     }
 
     @Override public void close() { client.setScreen(parent); }

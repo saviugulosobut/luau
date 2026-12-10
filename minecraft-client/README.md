@@ -8,14 +8,18 @@
 
 <!-- coderabbit-ai-generated-section:v1:ee475ec3d82edc970da66ab1b166b43c30761b27e9874c32c7a8ccfe7a67c4b4 -->
 
-# Moto Client 1.7 — Minecraft Java 1.18.2
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:360219ff43ceb70c58648bad00c07089bd108b54e2dc0cb8a5165800a5bedbfb -->
+
+# Moto Client 1.8 — Minecraft Java 1.18.2
 
 Mod Fabric para mundos locais e servidores próprios. O menu inclui 33 poderes inspirados em astronomia e animes.
 
 ## Instalação
 
 1. Configure Minecraft Java **1.18.2**, **Fabric Loader 0.14.25 ou mais recente** e Java 17 no launcher.
-2. Coloque `MotoClient-1.18.2-v1.7.0.jar` e `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
+2. Coloque `MotoClient-1.18.2-v1.8.0.jar` e `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
 3. Em servidores dedicados, instale a mesma versão do Moto Client e a Fabric API também no servidor. O dono do mundo local e operadores podem usar esses recursos.
 
 ## Controles
@@ -46,17 +50,31 @@ O menu mantém Spin dourado, transmutação, salto lunar, visão estelar, escudo
 
 A transmutação altera o bloco mirado a até seis blocos: pedra vira minério de ferro; terra, areia; areia, vidro; cascalho, argila.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:f28a1830a423b721e473f6785a2b6bcd493efdb93e8bf29b1f4b5b0a51c2d0d3 -->
+
 ## Visionário
 
-Abra **Visionário (itens)** no menu. Digite uma ideia e toque em **Realizar**, ou toque em um resultado do catálogo:
+Abra **Visionário** no menu. Digite uma ideia e toque em **Realizar**, ou toque em um resultado do catálogo:
 
 - `quero um diamante`, `me de uma maçã` ou um nome/ID exato de item: entrega uma unidade. Use a lista para escolher entre resultados parecidos.
 - `quero uma vaca`, `invocar um zumbi` ou outro nome reconhecido: invoca o mob perto de você. O botão **Mobs** abre o catálogo de criaturas com ovo de invocação, além dos golems de ferro e neve. Alguns nomes comuns em português funcionam mesmo se o jogo estiver em inglês.
-- `quero outro de mim` ou o botão **Outro de mim**: cria uma cópia visual com nome, skin disponível e equipamentos mostrados no momento da criação. Ela tenta acompanhar o dono quando há caminho e ele está entre 3 e 16 blocos de distância, mas não é outro jogador e não copia o inventário. As roupas mostradas não geram itens ao morrer. A skin pode usar o visual padrão quando o dono não está conectado. Não há limite fixo de cópias. Precisa haver espaço livre para criar cada clone; muitas entidades podem reduzir o desempenho.
+- `quero outro de mim`: cria uma cópia visual com nome, skin disponível e equipamentos mostrados no momento da criação. Ela tenta acompanhar o dono quando há caminho e ele está entre 3 e 16 blocos de distância, mas não é outro jogador e não copia o inventário. As roupas mostradas não geram itens ao morrer. A skin pode usar o visual padrão quando o dono não está conectado. Não há limite fixo de cópias. Precisa haver espaço livre para criar cada clone; muitas entidades podem reduzir o desempenho.
 - `dia`, `noite`, `chuva`, `sol` e `curar` realizam as ações correspondentes. Essas ações alteram o mundo ou recuperam a sua vida.
 - `saciar` ou `tirar fome` enche a fome; `purificar` remove efeitos negativos e apaga fogo; `consertar item` repara o item danificado na mão principal.
 
-O Visionário reconhece frases e nomes limitados; não interpreta todo pensamento. Os pedidos usam mensagens do mod, sem comandos. Servidores sem a mesma versão do mod não aceitam os novos pedidos. A duplicação, os poderes, as cópias, os itens e os mobs ficam disponíveis ao dono do mundo local e aos operadores em servidores com o mod.
+### Pedidos em português
+
+- **Exemplos** preenche a caixa; toque em **Realizar** ou pressione Enter no campo para confirmar.
+- `Me dê 16 tochas, por favor!`, `quero duas picaretas de diamante` e `quero item 32 minecraft:oak_planks` pedem itens. Use **item**, **mob** ou um ID para nomes ambíguos. Ao selecionar um ícone de item, a quantidade digitada é mantida.
+- `Você pode invocar dois lobos?` e `crie 3 cópias de mim` pedem várias entidades. O limite por pedido é de 64 itens ou 8 entidades. Isso não muda a quantidade de clones que você pode ter ao longo do jogo. Se faltar espaço, a entrega de entidades pode ser parcial.
+- `enxergar no escuro`, `respirar debaixo da água` e `resistir ao fogo` duram 60 segundos. `queda lenta` dura 30 segundos. `recuperar ar` e `apagar fogo` são imediatos.
+- `faça amanhecer`, `pôr do sol`, `trovoada` e `pare de chover` controlam horário ou clima.
+
+O Visionário usa regras locais e só executa pedidos que reconhece. Ordens como `varrer diamantes` também aceitam plurais comuns. Acentos, alguns plurais e expressões como “por favor” são opcionais. O dono do mundo ou um operador pode usar os recursos. Atualize cliente e servidor para 1.8 para os pedidos novos. Pedidos normais de uma unidade e as ordens anteriores continuam disponíveis.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Ordens para clones
 
@@ -77,6 +95,8 @@ Ao terminar uma missão, o clone volta ao ponto onde **você deu a ordem**, mesm
 ## Compilação
 
 No diretório `minecraft-client`, com JDK 17, execute `./gradlew build`. O arquivo é criado em `build/libs/`.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

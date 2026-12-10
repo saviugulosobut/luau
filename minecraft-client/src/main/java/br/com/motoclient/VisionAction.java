@@ -3,7 +3,11 @@ package br.com.motoclient;
 /** Stable identifiers sent over the network. */
 enum VisionAction {
     DAY(0, "dia"), NIGHT(1, "noite"), RAIN(2, "chuva"), CLEAR(3, "sol"), HEAL(4, "curar"), CLONE(5, "outro de mim"),
-    FEED(6, "saciar"), CLEANSE(7, "purificar"), REPAIR(8, "consertar");
+    FEED(6, "saciar"), CLEANSE(7, "purificar"), REPAIR(8, "consertar"),
+    NIGHT_VISION(9, "enxergar no escuro"), WATER_BREATH(10, "respirar debaixo d'agua"),
+    FIRE_GUARD(11, "resistir ao fogo"), SOFT_LANDING(12, "cair devagar"),
+    THUNDER(13, "trovoada"), DAWN(14, "amanhecer"), SUNSET(15, "anoitecer"),
+    AIR(16, "recuperar ar"), EXTINGUISH(17, "apagar meu fogo");
     final int id;
     final String word;
     VisionAction(int id, String word) { this.id = id; this.word = word; }
@@ -13,6 +17,19 @@ enum VisionAction {
     }
     static VisionAction fromText(String text) {
         String cleaned = ImaginationText.normalize(text);
+        cleaned = switch (cleaned) {
+            case "visao noturna", "ver no escuro" -> NIGHT_VISION.word;
+            case "respiracao aquatica", "respirar na agua", "respirar debaixo da agua" -> WATER_BREATH.word;
+            case "resistencia ao fogo", "protecao contra fogo" -> FIRE_GUARD.word;
+            case "queda lenta", "flutuar na queda" -> SOFT_LANDING.word;
+            case "tempestade", "chamar tempestade" -> THUNDER.word;
+            case "nascer do sol", "faca amanhecer" -> DAWN.word;
+            case "por do sol", "faca anoitecer" -> SUNSET.word;
+            case "recuperar folego", "encher oxigenio" -> AIR.word;
+            case "apagar fogo", "me apagar" -> EXTINGUISH.word;
+            case "pare de chover", "parar chuva", "limpar o ceu" -> CLEAR.word;
+            default -> cleaned;
+        };
         if (VisionAliases.cloneRequest(cleaned)) return CLONE;
         if (cleaned.equals("tirar fome") || cleaned.equals("encher fome")) return FEED;
         if (cleaned.equals("remover efeitos negativos")) return CLEANSE;

@@ -8,6 +8,8 @@ import net.minecraft.entity.EntityDimensions;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -39,6 +41,7 @@ public final class MotoMod implements ModInitializer {
                 .add(net.minecraft.entity.attribute.EntityAttributes.GENERIC_ATTACK_DAMAGE, 4.0));
         AstroPowers.register();
         CloneOrders.register();
+        VisionDelivery.register();
         ServerPlayNetworking.registerGlobalReceiver(SUMMON_MOB, (server, player, handler, buffer, response) -> {
             Identifier id = buffer.readIdentifier();
             server.execute(() -> {
@@ -66,7 +69,8 @@ public final class MotoMod implements ModInitializer {
                 say(player, "Duplicado: " + original + " item(ns)." + (overflow > 0 ? " Excedente no inventário ou no chão." : ""));
             }));
         ServerPlayNetworking.registerGlobalReceiver(VISION_ACTION, (server, player, handler, buffer, response) -> {
-            int id = buffer.readVarInt();
+            if (buffer.readableBytes() != 1) return;
+            int id = buffer.readUnsignedByte();
             server.execute(() -> {
                 VisionAction action = VisionAction.fromId(id);
                 if (action == null) return;
@@ -85,6 +89,15 @@ public final class MotoMod implements ModInitializer {
                         }
                         player.extinguish();
                     }
+                    case NIGHT_VISION -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 1200));
+                    case WATER_BREATH -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.WATER_BREATHING, 1200));
+                    case FIRE_GUARD -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 1200));
+                    case SOFT_LANDING -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 600));
+                    case THUNDER -> player.getWorld().setWeather(0, 6000, true, true);
+                    case DAWN -> player.getWorld().setTimeOfDay(0L);
+                    case SUNSET -> player.getWorld().setTimeOfDay(12000L);
+                    case AIR -> player.setAir(player.getMaxAir());
+                    case EXTINGUISH -> player.extinguish();
                     case REPAIR -> {
                         ItemStack stack = player.getMainHandStack();
                         if (!stack.isDamageable() || !stack.isDamaged()) {

@@ -10,9 +10,13 @@ final class ImaginationText {
     private static final String[] PREFIXES = {"eu imagino ", "eu quero ", "imagino ", "quero ", "criar ", "crie ", "pedir ", "me de ", "me da ", "invocar ", "invoque "};
     private static final String[] ARTICLES = {"um ", "uma ", "o ", "a "};
     private ImaginationText() { }
+    static String clean(String text) {
+        return MARKS.matcher(Normalizer.normalize(text, Normalizer.Form.NFD))
+                .replaceAll("").toLowerCase(Locale.ROOT).strip().replaceAll("\\s+", " ")
+                .replaceFirst("[.!?]+$", "").replaceFirst("(?:,? por favor)$", "").strip();
+    }
     static String normalize(String text) {
-        String normalized = MARKS.matcher(Normalizer.normalize(text, Normalizer.Form.NFD))
-                .replaceAll("").toLowerCase(Locale.ROOT).trim();
+        String normalized = clean(text);
         for (String prefix : PREFIXES) {
             if (normalized.startsWith(prefix)) {
                 normalized = normalized.substring(prefix.length()).trim();

@@ -33,11 +33,11 @@ final class VisionSpawns {
         return false;
     }
 
-    static void clonePlayer(ServerPlayerEntity player) {
+    static boolean clonePlayer(ServerPlayerEntity player) {
         ServerWorld world = player.getWorld();
         UUID id = player.getUuid();
         VisionClone clone = MotoMod.CLONE_TYPE.create(world);
-        if (clone == null || !position(player, clone)) { MotoMod.say(player, "Não há espaço livre para a cópia."); return; }
+        if (clone == null || !position(player, clone)) { MotoMod.say(player, "Não há espaço livre para a cópia."); return false; }
         clone.setOwner(id);
         clone.setPersistent();
         clone.setCustomName(new LiteralText(player.getGameProfile().getName() + " (cópia)"));
@@ -46,22 +46,24 @@ final class VisionSpawns {
             clone.equipStack(slot, player.getEquippedStack(slot).copy());
             clone.setEquipmentDropChance(slot, 0.0F);
         }
-        if (world.spawnEntity(clone)) MotoMod.say(player, "Visionário criou uma cópia visual sua.");
-        else MotoMod.say(player, "O servidor não conseguiu criar a cópia.");
+        if (world.spawnEntity(clone)) { MotoMod.say(player, "Visionário criou uma cópia visual sua."); return true; }
+        MotoMod.say(player, "O servidor não conseguiu criar a cópia.");
+        return false;
     }
 
-    static void mob(ServerPlayerEntity player, Identifier id) {
+    static boolean mob(ServerPlayerEntity player, Identifier id) {
         ServerWorld world = player.getWorld();
         if (!"minecraft".equals(id.getNamespace()) || !Registry.ENTITY_TYPE.containsId(id)) {
-            MotoMod.say(player, "Mob inválido."); return;
+            MotoMod.say(player, "Mob inválido."); return false;
         }
         EntityType<?> type = Registry.ENTITY_TYPE.get(id);
-        if (VisionMobSupport.icon(type) == null) { MotoMod.say(player, "Esse mob não está disponível no catálogo."); return; }
+        if (VisionMobSupport.icon(type) == null) { MotoMod.say(player, "Esse mob não está disponível no catálogo."); return false; }
         Entity created = type.create(world);
-        if (!(created instanceof MobEntity mob)) { MotoMod.say(player, "Esse tipo não é um mob disponível."); return; }
-        if (!position(player, mob)) { MotoMod.say(player, "Não há espaço livre para o mob."); return; }
+        if (!(created instanceof MobEntity mob)) { MotoMod.say(player, "Esse tipo não é um mob disponível."); return false; }
+        if (!position(player, mob)) { MotoMod.say(player, "Não há espaço livre para o mob."); return false; }
         mob.initialize(world, world.getLocalDifficulty(mob.getBlockPos()), SpawnReason.SPAWN_EGG, null, null);
-        if (world.spawnEntity(mob)) MotoMod.say(player, "Visionário invocou: " + type.getName().getString());
-        else MotoMod.say(player, "O servidor não conseguiu invocar o mob.");
+        if (world.spawnEntity(mob)) { MotoMod.say(player, "Visionário invocou: " + type.getName().getString()); return true; }
+        MotoMod.say(player, "O servidor não conseguiu invocar o mob.");
+        return false;
     }
 }

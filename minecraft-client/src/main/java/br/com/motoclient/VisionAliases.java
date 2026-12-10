@@ -30,6 +30,13 @@ final class VisionAliases {
             Map.entry("maca", "minecraft:apple"), Map.entry("tridente", "minecraft:trident"),
             Map.entry("arco", "minecraft:bow"), Map.entry("escudo", "minecraft:shield"),
             Map.entry("elytra", "minecraft:elytra"), Map.entry("netherita", "minecraft:netherite_ingot"),
+            Map.entry("tocha", "minecraft:torch"), Map.entry("flecha", "minecraft:arrow"),
+            Map.entry("bloco de terra", "minecraft:dirt"), Map.entry("terra", "minecraft:dirt"),
+            Map.entry("pedregulho", "minecraft:cobblestone"), Map.entry("carvao", "minecraft:coal"),
+            Map.entry("tabua de carvalho", "minecraft:oak_planks"), Map.entry("tronco de carvalho", "minecraft:oak_log"),
+            Map.entry("foguete", "minecraft:firework_rocket"), Map.entry("perola do ender", "minecraft:ender_pearl"),
+            Map.entry("picareta de diamante", "minecraft:diamond_pickaxe"), Map.entry("picareta de ferro", "minecraft:iron_pickaxe"),
+            Map.entry("bife", "minecraft:cooked_beef"), Map.entry("frango assado", "minecraft:cooked_chicken"),
             Map.entry("espada de ferro", "minecraft:iron_sword"), Map.entry("espada de diamante", "minecraft:diamond_sword"));
     private VisionAliases() { }
     static String mob(String normalized) { return MOBS.get(normalized); }
