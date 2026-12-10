@@ -2,6 +2,12 @@ package br.com.motoclient;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.entity.EntityDimensions;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnGroup;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -14,6 +20,10 @@ import net.minecraft.util.registry.Registry;
 public final class MotoMod implements ModInitializer {
     public static final Identifier DUPLICATE = new Identifier("motoclient", "duplicate");
     public static final Identifier ASTRO_POWER = new Identifier("motoclient", "astro_power");
+    public static final EntityType<VisionClone> CLONE_TYPE = Registry.register(Registry.ENTITY_TYPE,
+            new Identifier("motoclient", "vision_clone"), FabricEntityTypeBuilder.create(SpawnGroup.MISC, VisionClone::new)
+                    .dimensions(EntityDimensions.fixed(0.6F, 1.8F)).trackRangeBlocks(48).trackedUpdateRate(3).build());
+    public static final Identifier SUMMON_MOB = new Identifier("motoclient", "summon_mob");
     public static final Identifier VISIONARY = new Identifier("motoclient", "visionary");
     public static final Identifier VISION_ACTION = new Identifier("motoclient", "vision_action");
     public static final Identifier GIVE_BLOCK = new Identifier("motoclient", "give_block");
@@ -25,7 +35,15 @@ public final class MotoMod implements ModInitializer {
         player.sendMessage(new LiteralText("§b[Moto] §f" + text), false);
     }
     @Override public void onInitialize() {
+        FabricDefaultAttributeRegistry.register(CLONE_TYPE, MobEntity.createMobAttributes());
         AstroPowers.register();
+        ServerPlayNetworking.registerGlobalReceiver(SUMMON_MOB, (server, player, handler, buffer, response) -> {
+            Identifier id = buffer.readIdentifier();
+            server.execute(() -> {
+                if (!allowed(player)) { say(player, "Apenas o dono ou um operador pode invocar mobs."); return; }
+                VisionSpawns.mob(player, id);
+            });
+        });
         ServerPlayNetworking.registerGlobalReceiver(DUPLICATE, (server, player, handler, buffer, response) ->
             server.execute(() -> {
                 if (!allowed(player)) { say(player, "Apenas o dono do mundo ou um operador pode duplicar."); return; }
@@ -57,6 +75,7 @@ public final class MotoMod implements ModInitializer {
                     case RAIN -> player.getWorld().setWeather(0, 6000, true, false);
                     case CLEAR -> player.getWorld().setWeather(6000, 0, false, false);
                     case HEAL -> player.setHealth(player.getMaxHealth());
+                    case CLONE -> { VisionSpawns.clonePlayer(player); return; }
                 }
                 say(player, "Visionário realizou: " + action.word);
             });

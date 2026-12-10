@@ -2,6 +2,7 @@ package br.com.motoclient;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -57,6 +58,7 @@ public final class MotoClient implements ClientModInitializer {
     }
     @Override public void onInitializeClient() {
         load();
+        EntityRendererRegistry.register(MotoMod.CLONE_TYPE, VisionCloneRenderer::new);
         KeyBinding menu = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.motoclient.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_B, "key.category.motoclient"));
         KeyBinding dupe = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.motoclient.duplicate", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_Z, "key.category.motoclient"));
         KeyBinding powers = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.motoclient.powers", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.category.motoclient"));

@@ -6,6 +6,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -24,7 +25,7 @@ public final class VisionaryScreen extends Screen {
     private final List<Entry> filtered = new ArrayList<>();
     private TextFieldWidget search;
     private int page, left, top, rows, pageSize;
-    private String status = "Imagine: dia, noite, chuva, sol, curar";
+    private String status = "Item, mob ou outro de mim";
     public VisionaryScreen() {
         super(new LiteralText("Visionário - itens"));
         for (Item b : Registry.ITEM) {
@@ -39,7 +40,7 @@ public final class VisionaryScreen extends Screen {
         filtered.addAll(blocks);
     }
     @Override protected void init() {
-        rows = Math.max(1, Math.min(4, (height - 90) / STEP));
+        rows = Math.max(1, Math.min(4, (height - 115) / STEP));
         pageSize = COLS * rows;
         left = width / 2 - COLS * STEP / 2; top = 48;
         String previousQuery = search == null ? "" : search.getText();
@@ -55,21 +56,47 @@ public final class VisionaryScreen extends Screen {
         addDrawableChild(new ButtonWidget(left + 40, bottom, 36, 20, new LiteralText(">"), b -> { if ((page + 1) * pageSize < filtered.size()) page++; }));
         addDrawableChild(new ButtonWidget(left + 80, bottom, 55, 20, new LiteralText("Realizar"), b -> realize()));
         addDrawableChild(new ButtonWidget(left + 140, bottom, 52, 20, new LiteralText("Voltar"), b -> close()));
+        addDrawableChild(new ButtonWidget(left, bottom + 53, 92, 20, new LiteralText("Mobs"), b -> client.setScreen(new VisionMobScreen())));
+        addDrawableChild(new ButtonWidget(left + 100, bottom + 53, 92, 20, new LiteralText("Outro de mim"), b -> sendAction(VisionAction.CLONE)));
+    }
+    private void sendAction(VisionAction action) {
+        if (MotoClient.connected(MotoMod.VISION_ACTION)) {
+            PacketByteBuf buf = PacketByteBufs.create(); buf.writeVarInt(action.id);
+            ClientPlayNetworking.send(MotoMod.VISION_ACTION, buf); status = "Pedido enviado: " + action.word;
+        }
+    }
+    private void sendItem(Item item) {
+        if (MotoClient.connected(MotoMod.VISIONARY)) {
+            PacketByteBuf buf = PacketByteBufs.create(); buf.writeIdentifier(Registry.ITEM.getId(item));
+            ClientPlayNetworking.send(MotoMod.VISIONARY, buf); status = "Item solicitado";
+        }
     }
     private void realize() {
         VisionAction action = VisionAction.fromText(search.getText());
-        if (action == null) { status = "Use: dia, noite, chuva, sol ou curar"; return; }
-        if (MotoClient.connected(MotoMod.VISION_ACTION)) {
-            PacketByteBuf buf = PacketByteBufs.create();
-            buf.writeVarInt(action.id);
-            ClientPlayNetworking.send(MotoMod.VISION_ACTION, buf);
-            status = "Pedido enviado: " + action.word;
+        if (action != null) { sendAction(action); return; }
+        String q = ImaginationText.normalize(search.getText());
+        String mobId = VisionAliases.mob(q);
+        if (mobId != null) {
+            EntityType<?> type = Registry.ENTITY_TYPE.get(new Identifier(mobId));
+            VisionMobScreen.send(type); status = "Mob solicitado"; return;
         }
+        String itemId = VisionAliases.item(q);
+        Entry exact = null;
+        for (Entry entry : blocks) {
+            if (entry.id().equals(itemId) || entry.id().equals(q) || entry.id().equals("minecraft:" + q) || entry.name().equals(q)) {
+                if (exact != null && exact.item() != entry.item()) { status = "Vários itens: toque no desejado"; return; }
+                exact = entry;
+            }
+        }
+        if (exact != null) { sendItem(exact.item()); return; }
+        EntityType<?> mob = VisionMobScreen.findExact(q);
+        if (mob != null) { VisionMobScreen.send(mob); status = "Mob solicitado"; return; }
+        status = "Escolha um item ou abra Mobs";
     }
     private void filter(String query) {
-        String q = ImaginationText.normalize(query); filtered.clear();
+        String q = ImaginationText.normalize(query); String alias = VisionAliases.item(q); filtered.clear();
         for (Entry entry : blocks) {
-            if (entry.id().contains(q) || entry.name().contains(q)) filtered.add(entry);
+            if (entry.id().contains(q) || entry.name().contains(q) || entry.id().equals(alias)) filtered.add(entry);
         }
         page = 0;
     }
@@ -77,11 +104,7 @@ public final class VisionaryScreen extends Screen {
         if (button == 0 && x >= left && y >= top && x < left + COLS * STEP && y < top + rows * STEP) {
             int col = (int)(x - left) / STEP, row = (int)(y - top) / STEP;
             int index = page * pageSize + row * COLS + col;
-            if (index < filtered.size() && MotoClient.connected(MotoMod.VISIONARY)) {
-                PacketByteBuf buf = PacketByteBufs.create();
-                buf.writeIdentifier(Registry.ITEM.getId(filtered.get(index).item()));
-                ClientPlayNetworking.send(MotoMod.VISIONARY, buf);
-            }
+            if (index < filtered.size()) sendItem(filtered.get(index).item());
             return true;
         }
         return super.mouseClicked(x, y, button);

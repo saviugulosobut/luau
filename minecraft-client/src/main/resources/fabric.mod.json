@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "motoclient",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "name": "Moto Client",
-  "description": "Poderes inspirados em animes e astronomia, com catálogo Visionário.",
+  "description": "Visionário com cópias, mobs e itens; poderes e otimização.",
   "environment": "*",
   "entrypoints": {
     "main": [

@@ -1,0 +1,42 @@
+package br.com.motoclient;
+
+import java.util.Map;
+
+/** Unambiguous Portuguese/English names understood without a model or external service. */
+final class VisionAliases {
+    private static final Map<String, String> MOBS = Map.ofEntries(
+            Map.entry("zumbi", "minecraft:zombie"), Map.entry("zombie", "minecraft:zombie"),
+            Map.entry("esqueleto", "minecraft:skeleton"), Map.entry("skeleton", "minecraft:skeleton"),
+            Map.entry("creeper", "minecraft:creeper"), Map.entry("vaca", "minecraft:cow"),
+            Map.entry("cow", "minecraft:cow"), Map.entry("porco", "minecraft:pig"),
+            Map.entry("ovelha", "minecraft:sheep"), Map.entry("galinha", "minecraft:chicken"),
+            Map.entry("lobo", "minecraft:wolf"), Map.entry("gato", "minecraft:cat"),
+            Map.entry("aldeao", "minecraft:villager"), Map.entry("enderman", "minecraft:enderman"),
+            Map.entry("aranha", "minecraft:spider"), Map.entry("cavalo", "minecraft:horse"),
+            Map.entry("coelho", "minecraft:rabbit"), Map.entry("abelha", "minecraft:bee"),
+            Map.entry("axolote", "minecraft:axolotl"), Map.entry("golem de ferro", "minecraft:iron_golem"), Map.entry("golem de neve", "minecraft:snow_golem"),
+            Map.entry("bruxa", "minecraft:witch"),
+            Map.entry("afogado", "minecraft:drowned"), Map.entry("saqueador", "minecraft:pillager"),
+            Map.entry("raposa", "minecraft:fox"), Map.entry("panda", "minecraft:panda"),
+            Map.entry("cabra", "minecraft:goat"), Map.entry("golfinho", "minecraft:dolphin"),
+            Map.entry("tartaruga", "minecraft:turtle"), Map.entry("papagaio", "minecraft:parrot"),
+            Map.entry("morcego", "minecraft:bat"), Map.entry("lula", "minecraft:squid"),
+            Map.entry("urso polar", "minecraft:polar_bear"), Map.entry("slime", "minecraft:slime"),
+            Map.entry("zumbi aldeao", "minecraft:zombie_villager"), Map.entry("piglin", "minecraft:piglin"));
+    private static final Map<String, String> ITEMS = Map.ofEntries(
+            Map.entry("diamante", "minecraft:diamond"), Map.entry("pedra", "minecraft:stone"),
+            Map.entry("ferro", "minecraft:iron_ingot"), Map.entry("ouro", "minecraft:gold_ingot"),
+            Map.entry("esmeralda", "minecraft:emerald"), Map.entry("pao", "minecraft:bread"),
+            Map.entry("maca", "minecraft:apple"), Map.entry("tridente", "minecraft:trident"),
+            Map.entry("arco", "minecraft:bow"), Map.entry("escudo", "minecraft:shield"),
+            Map.entry("elytra", "minecraft:elytra"), Map.entry("netherita", "minecraft:netherite_ingot"),
+            Map.entry("espada de ferro", "minecraft:iron_sword"), Map.entry("espada de diamante", "minecraft:diamond_sword"));
+    private VisionAliases() { }
+    static String mob(String normalized) { return MOBS.get(normalized); }
+    static String item(String normalized) { return ITEMS.get(normalized); }
+    static boolean cloneRequest(String normalized) {
+        return normalized.equals("outro de mim") || normalized.equals("outro eu")
+                || normalized.equals("copia de mim") || normalized.equals("copia minha")
+                || normalized.equals("clone") || normalized.equals("meu clone") || normalized.equals("clone de mim");
+    }
+}

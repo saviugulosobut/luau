@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 /** Normalizes a small set of Portuguese request prefixes; it is not an AI parser. */
 final class ImaginationText {
     private static final Pattern MARKS = Pattern.compile("\\p{M}+");
-    private static final String[] PREFIXES = {"eu imagino ", "eu quero ", "imagino ", "quero ", "criar ", "crie "};
+    private static final String[] PREFIXES = {"eu imagino ", "eu quero ", "imagino ", "quero ", "criar ", "crie ", "pedir ", "me de ", "me da ", "invocar ", "invoque "};
     private static final String[] ARTICLES = {"um ", "uma ", "o ", "a "};
     private ImaginationText() { }
     static String normalize(String text) {
