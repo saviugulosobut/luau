@@ -9,7 +9,8 @@ class VisionActionTest {
         assertNull(VisionAction.fromId(-1));
         assertEquals(VisionAction.CLONE, VisionAction.fromId(5));
         assertEquals(VisionAction.FEED, VisionAction.fromId(6));
-        assertNull(VisionAction.fromId(18));
+        assertEquals(VisionAction.SPEED, VisionAction.fromId(18));
+        assertNull(VisionAction.fromId(25));
     }
     @Test void cloneAndAliasesAreExplicitAndUnambiguous() {
         assertTrue(VisionAliases.cloneRequest("outro de mim"));

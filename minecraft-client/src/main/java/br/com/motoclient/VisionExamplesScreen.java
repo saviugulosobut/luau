@@ -7,9 +7,9 @@ import net.minecraft.text.LiteralText;
 
 final class VisionExamplesScreen extends Screen {
     private static final String[] EXAMPLES = {
-            "quero 16 tochas", "invoque dois lobos", "crie 3 cópias de mim",
-            "quero enxergar no escuro", "quero respirar debaixo da água", "quero queda lenta",
-            "faça amanhecer", "pare de chover", "varrer diamantes"
+            "me de vinte e duas tochas", "vc pode invocar dois lobos", "crie 3 copias de mim",
+            "agora eh dia", "quero correr mais rapido", "quero ficar invisivel",
+            "que chova", "clone me proteja", "varrer diamantes"
     };
     private final VisionaryScreen parent;
 

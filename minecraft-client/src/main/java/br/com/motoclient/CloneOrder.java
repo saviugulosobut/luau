@@ -23,9 +23,26 @@ enum CloneOrder {
 
     static Request parse(String input) {
         String text = ImaginationText.normalize(input);
+        text = text.replaceFirst("^(?:clone|copia),? +", "")
+                .replaceFirst("^(?:mande|mandar|envie|enviar) (?:um |o )?(?:clone|copia) +", "")
+                .replaceFirst("^(?:para |pra )", "");
+        if (text.equals("me proteja") || text.equals("me protege") || text.equals("me proteger")) text = "proteger";
+        else if (text.equals("me siga") || text.equals("me segue") || text.equals("me seguir")) text = "seguir";
         int split = text.indexOf(' ');
         String verb = split < 0 ? text : text.substring(0, split);
         String target = split < 0 ? "" : text.substring(split + 1).strip();
+        verb = switch (verb) {
+            case "colete", "coleta", "pegue" -> "coletar";
+            case "minere", "minera" -> "minerar";
+            case "cace", "caca" -> "cacar";
+            case "proteja", "protege" -> "proteger";
+            case "siga", "segue" -> "seguir";
+            case "espere", "espera" -> "esperar";
+            case "volte", "volta" -> "voltar";
+            case "varra" -> "varrer";
+            default -> verb;
+        };
+        if (!target.isEmpty()) target = target.replaceFirst("^(?:um|uma|o|a|os|as) +", "");
         for (CloneOrder order : values()) {
             if (order.verb.equals(verb) && (target.isEmpty() || order.acceptsTarget)) {
                 return new Request(order, target);

@@ -22,7 +22,11 @@ final class VisionAliases {
             Map.entry("tartaruga", "minecraft:turtle"), Map.entry("papagaio", "minecraft:parrot"),
             Map.entry("morcego", "minecraft:bat"), Map.entry("lula", "minecraft:squid"),
             Map.entry("urso polar", "minecraft:polar_bear"), Map.entry("slime", "minecraft:slime"),
-            Map.entry("zumbi aldeao", "minecraft:zombie_villager"), Map.entry("piglin", "minecraft:piglin"));
+            Map.entry("zumbi aldeao", "minecraft:zombie_villager"), Map.entry("piglin", "minecraft:piglin"),
+            Map.entry("golem", "minecraft:iron_golem"), Map.entry("coguvaca", "minecraft:mooshroom"),
+            Map.entry("burro", "minecraft:donkey"), Map.entry("mula", "minecraft:mule"),
+            Map.entry("lhama", "minecraft:llama"), Map.entry("peixe tropical", "minecraft:tropical_fish"),
+            Map.entry("baiacu", "minecraft:pufferfish"), Map.entry("salmao", "minecraft:salmon"));
     private static final Map<String, String> ITEMS = Map.ofEntries(
             Map.entry("diamante", "minecraft:diamond"), Map.entry("pedra", "minecraft:stone"),
             Map.entry("ferro", "minecraft:iron_ingot"), Map.entry("ouro", "minecraft:gold_ingot"),
@@ -37,6 +41,11 @@ final class VisionAliases {
             Map.entry("foguete", "minecraft:firework_rocket"), Map.entry("perola do ender", "minecraft:ender_pearl"),
             Map.entry("picareta de diamante", "minecraft:diamond_pickaxe"), Map.entry("picareta de ferro", "minecraft:iron_pickaxe"),
             Map.entry("bife", "minecraft:cooked_beef"), Map.entry("frango assado", "minecraft:cooked_chicken"),
+            Map.entry("madeira de carvalho", "minecraft:oak_log"), Map.entry("cama vermelha", "minecraft:red_bed"),
+            Map.entry("bau", "minecraft:chest"),
+            Map.entry("bancada de trabalho", "minecraft:crafting_table"), Map.entry("fornalha", "minecraft:furnace"),
+            Map.entry("balde de agua", "minecraft:water_bucket"), Map.entry("balde de lava", "minecraft:lava_bucket"),
+            Map.entry("ender pearl", "minecraft:ender_pearl"), Map.entry("arco e flecha", "minecraft:bow"),
             Map.entry("espada de ferro", "minecraft:iron_sword"), Map.entry("espada de diamante", "minecraft:diamond_sword"));
     private VisionAliases() { }
     static String mob(String normalized) { return MOBS.get(normalized); }

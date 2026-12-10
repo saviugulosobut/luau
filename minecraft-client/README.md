@@ -12,14 +12,26 @@
 
 <!-- coderabbit-ai-generated-section:v1:360219ff43ceb70c58648bad00c07089bd108b54e2dc0cb8a5165800a5bedbfb -->
 
-# Moto Client 1.8 — Minecraft Java 1.18.2
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2c144d27869a1b029af30b07553dda78a287e0972e77b97721f2f43e133e9508 -->
+
+# Moto Client 1.9 — Minecraft Java 1.18.2
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Mod Fabric para mundos locais e servidores próprios. O menu inclui 33 poderes inspirados em astronomia e animes.
 
 ## Instalação
 
 1. Configure Minecraft Java **1.18.2**, **Fabric Loader 0.14.25 ou mais recente** e Java 17 no launcher.
-2. Coloque `MotoClient-1.18.2-v1.8.0.jar` e `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:00d672e284e7fe9700b2436499e3b3f699f7dca357af58f60a623e8a6d80ac74 -->
+
+2. Coloque `MotoClient-1.18.2-v1.9.0.jar` e `fabric-api-0.77.0-1.18.2.jar` na pasta `mods` do perfil. No Android, configure botões virtuais para **B**, **Z**, **V** e **N**.
+
+<!-- /coderabbit-ai-generated:v1 -->
 3. Em servidores dedicados, instale a mesma versão do Moto Client e a Fabric API também no servidor. O dono do mundo local e operadores podem usar esses recursos.
 
 ## Controles
@@ -64,15 +76,24 @@ Abra **Visionário** no menu. Digite uma ideia e toque em **Realizar**, ou toque
 - `dia`, `noite`, `chuva`, `sol` e `curar` realizam as ações correspondentes. Essas ações alteram o mundo ou recuperam a sua vida.
 - `saciar` ou `tirar fome` enche a fome; `purificar` remove efeitos negativos e apaga fogo; `consertar item` repara o item danificado na mão principal.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7016a8ed72779ad2dc998a6e3aa6ab8cbefbec1e412814e1159d3509eef5c9bf -->
+
 ### Pedidos em português
+
+Você pode escrever tudo sem acento. Exemplos: `agora eh dia`, `quero que fique de noite`, `vc pode me de vinte e duas tochas`, `mande um clone pra coletar os diamantes` e `clone me proteja`. `eh`, `vc` e `pra` são entendidos como palavras; IDs de itens são preservados.
 
 - **Exemplos** preenche a caixa; toque em **Realizar** ou pressione Enter no campo para confirmar.
 - `Me dê 16 tochas, por favor!`, `quero duas picaretas de diamante` e `quero item 32 minecraft:oak_planks` pedem itens. Use **item**, **mob** ou um ID para nomes ambíguos. Ao selecionar um ícone de item, a quantidade digitada é mantida.
 - `Você pode invocar dois lobos?` e `crie 3 cópias de mim` pedem várias entidades. O limite por pedido é de 64 itens ou 8 entidades. Isso não muda a quantidade de clones que você pode ter ao longo do jogo. Se faltar espaço, a entrega de entidades pode ser parcial.
 - `enxergar no escuro`, `respirar debaixo da água` e `resistir ao fogo` duram 60 segundos. `queda lenta` dura 30 segundos. `recuperar ar` e `apagar fogo` são imediatos.
+- `quero correr mais rapido`, `ficar mais forte`, `regenerar vida`, `mais resistencia`, `pressa para minerar`, `pular alto` e `ficar invisivel` aplicam efeitos temporários em você por 15 ou 30 segundos.
 - `faça amanhecer`, `pôr do sol`, `trovoada` e `pare de chover` controlam horário ou clima.
 
-O Visionário usa regras locais e só executa pedidos que reconhece. Ordens como `varrer diamantes` também aceitam plurais comuns. Acentos, alguns plurais e expressões como “por favor” são opcionais. O dono do mundo ou um operador pode usar os recursos. Atualize cliente e servidor para 1.8 para os pedidos novos. Pedidos normais de uma unidade e as ordens anteriores continuam disponíveis.
+O Visionário usa regras locais e só executa pedidos que reconhece. Ordens como `varrer diamantes` também aceitam plurais comuns. Acentos, alguns plurais e expressões como “por favor” são opcionais. O dono do mundo ou um operador pode usar os recursos. Atualize cliente e servidor para 1.9 para os pedidos novos. Pedidos normais de uma unidade e as ordens anteriores continuam disponíveis.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

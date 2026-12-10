@@ -13,7 +13,11 @@ final class ImaginationText {
     static String clean(String text) {
         return MARKS.matcher(Normalizer.normalize(text, Normalizer.Form.NFD))
                 .replaceAll("").toLowerCase(Locale.ROOT).strip().replaceAll("\\s+", " ")
-                .replaceFirst("[.!?]+$", "").replaceFirst("(?:,? por favor)$", "").strip();
+                .replaceFirst("[.!?]+$", "").replaceFirst("(?:,? por favor)$", "").strip()
+                // Do not rewrite Minecraft identifiers, which may contain these letters.
+                .replaceAll("(?<![a-z0-9_:])eh(?![a-z0-9_:])", "e")
+                .replaceAll("(?<![a-z0-9_:])vc(?![a-z0-9_:])", "voce")
+                .replaceAll("(?<![a-z0-9_:])pra(?![a-z0-9_:])", "para");
     }
     static String normalize(String text) {
         String normalized = clean(text);

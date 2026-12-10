@@ -98,6 +98,13 @@ public final class MotoMod implements ModInitializer {
                     case SUNSET -> player.getWorld().setTimeOfDay(12000L);
                     case AIR -> player.setAir(player.getMaxAir());
                     case EXTINGUISH -> player.extinguish();
+                    case SPEED -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 600, 1));
+                    case STRENGTH -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 600, 1));
+                    case REGENERATION -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 300, 0));
+                    case RESISTANCE -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 600, 0));
+                    case HASTE -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, 600, 1));
+                    case JUMP -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.JUMP_BOOST, 600, 1));
+                    case INVISIBLE -> player.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 600, 0));
                     case REPAIR -> {
                         ItemStack stack = player.getMainHandStack();
                         if (!stack.isDamageable() || !stack.isDamaged()) {
