@@ -113,9 +113,17 @@ No Visionário, toque em **Ordens** ou digite uma frase como `coletar diamante` 
 
 Ao terminar uma missão, o clone volta ao ponto onde **você deu a ordem**, mesmo que você saia de lá. Ele deixa a carga nesse ponto e espera por outra tarefa. Se perder o alvo ou não encontrar um caminho, a missão termina após um prazo e o clone tenta retornar; se o caminho de volta também ficar bloqueado, ele deixa a carga onde parou. Missões e carga são salvas com os clones. Os clones operam em áreas carregadas e precisam estar na mesma dimensão que o dono.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:5165b908c19694653d2a5e15e29a5a8bcb90e5148f7ee85e8e9e99c7d8740a87 -->
+
 ## Compilação
 
 No diretório `minecraft-client`, com JDK 17, execute `./gradlew build`. O arquivo é criado em `build/libs/`.
+
+No GitHub, abra **Actions → Build Moto Client**, selecione uma execução concluída e baixe o artefato **MotoClient-Fabric-1.18.2**. Extraia o arquivo `.jar` do ZIP e coloque-o na pasta `mods`. A Fabric API continua necessária. O fluxo também pode ser iniciado pelo botão **Run workflow**.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 
